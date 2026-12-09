@@ -1,0 +1,56 @@
+[
+  {
+    "orderNo": "SC-00001",
+    "createdAt": "2026-12-09T13:58:33.463Z",
+    "userEmail": "admin@example.com",
+    "fullName": "asd",
+    "address": "asdasd",
+    "payment": "Gcash",
+    "items": [
+      {
+        "id": "strawberry-cake",
+        "name": "Strawberry Cake",
+        "qty": 1,
+        "price": 620,
+        "lineTotal": 620
+      },
+      {
+        "id": "croissant-box",
+        "name": "Croissant Box",
+        "qty": 1,
+        "price": 450,
+        "lineTotal": 450
+      }
+    ],
+    "delivery": 0,
+    "total": 1070,
+    "status": "Preparing"
+  },
+  {
+    "orderNo": "SC-00002",
+    "createdAt": "2026-12-09T13:59:38.842Z",
+    "userEmail": "user@example.com",
+    "fullName": "asdasd",
+    "address": "ASDASD",
+    "payment": "Visa",
+    "items": [
+      {
+        "id": "strawberry-cake",
+        "name": "Strawberry Cake",
+        "qty": 1,
+        "price": 620,
+        "lineTotal": 620
+      },
+      {
+        "id": "ube-cream-roll",
+        "name": "Ube Cream Roll",
+        "qty": 1,
+        "price": 380,
+        "lineTotal": 380
+      }
+    ],
+    "delivery": 0,
+    "total": 1000,
+    "status": "Delivered"
+  }
+]

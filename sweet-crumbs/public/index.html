@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf0e2">
+<title>Sweet Crumbs | Online Bakery Shop</title>
+<link rel="icon" href="/images/logo.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="phone" id="phone">
+
+  <!-- 1 | Logo UI Loading -->
+  <section class="screen splash active" id="screen-splash" aria-label="Loading">
+    <img class="splash-bg" src="/images/splash-bg.jpg" alt="">
+    <div class="splash-center">
+      <img class="splash-logo" src="/images/logo.png" alt="Sweet Crumbs logo">
+      <h1>Sweet Crumbs</h1>
+      <p>Online Bakery Shop</p>
+      <div class="loader" role="progressbar" aria-label="Loading"><span id="loader-bar"></span></div>
+      <small>Loading...</small>
+    </div>
+  </section>
+
+  <!-- 1b | Landing page -->
+  <section class="screen" id="screen-landing" aria-label="Welcome">
+    <div class="scroll landing">
+      <header class="l-top">
+        <div class="brand"><span class="brand-sc">SC</span><span class="brand-text"><b>Sweet Crumbs</b><small>Online Bakery Shop</small></span></div>
+        <button class="l-login" data-go="login">Log in</button>
+      </header>
+
+      <section class="l-hero">
+        <img src="/images/splash-bg.jpg" alt="" class="l-hero-bg">
+        <div class="l-hero-in">
+          <span class="pill">Baked fresh every morning</span>
+          <h1>Sweet moments, <em>delivered.</em></h1>
+          <p>Cakes, pastries and cookies from our oven to your door, with free delivery within Metro Manila.</p>
+          <div class="l-cta">
+            <button class="btn btn-primary" data-go="login">Log in to order</button>
+            <button class="btn btn-ghost" data-go="home">Browse the shop</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="l-sec">
+        <h2>Why you'll love us</h2>
+        <div class="l-feats">
+          <div><span class="dot"></span><b>Fresh daily</b><small>Baked each morning, never frozen</small></div>
+          <div><span class="dot orange"></span><b>Made to order</b><small>Cakes your way, for any occasion</small></div>
+          <div><span class="dot purple"></span><b>Gift boxes</b><small>Treats ready to share</small></div>
+        </div>
+      </section>
+
+      <section class="l-sec">
+        <h2>Customer favorites</h2>
+        <div class="l-fav" id="landing-fav"></div>
+      </section>
+
+      <section class="l-sec l-steps">
+        <h2>How it works</h2>
+        <ol>
+          <li><b>1</b><div><strong>Pick your treats</strong><small>Browse cakes, bread, pastries and cookies.</small></div></li>
+          <li><b>2</b><div><strong>Check out securely</strong><small>Pay with Visa, Mastercard, PayPal, GCash or COD.</small></div></li>
+          <li><b>3</b><div><strong>Track your order</strong><small>Follow it from the oven to your door.</small></div></li>
+        </ol>
+      </section>
+
+      <section class="l-final">
+        <h2>Hungry yet?</h2>
+        <p>Log in and place your first order today.</p>
+        <button class="btn btn-primary" data-go="login">Get started</button>
+        <a class="link" data-go="home">or just look around</a>
+      </section>
+      <div class="rights l-rights">All rights reserved sweetcrumbs.com.ph</div>
+    </div>
+  </section>
+
+  <!-- 1c | Login -->
+  <section class="screen" id="screen-login" aria-label="Log in">
+    <div class="scroll login">
+      <button class="back" data-go="landing">‹ Back</button>
+      <div class="login-head">
+        <span class="brand-sc big">SC</span>
+        <h2>Welcome back</h2>
+        <p>Log in to order and track your treats.</p>
+      </div>
+      <form id="login-form" class="card" novalidate>
+        <label for="l-email">E-mail</label>
+        <input id="l-email" type="email" autocomplete="username" placeholder="you@example.com">
+        <label for="l-pass">Password</label>
+        <div class="pw"><input id="l-pass" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" id="pw-toggle" aria-label="Show password">Show</button></div>
+        <small class="err" id="e-login" role="alert"></small>
+        <button class="btn btn-primary wide" id="btn-login" type="submit">Log in</button>
+      </form>
+      <div class="card demo">
+        <h4>Demo accounts</h4>
+        <p>Tap one to fill in the form.</p>
+        <div class="chips">
+          <button type="button" data-demo="admin@example.com|admin123">Admin</button>
+          <button type="button" data-demo="user@example.com|user123">User</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 | Product / Dashboard -->
+  <section class="screen" id="screen-home" aria-label="Product dashboard">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-menu" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="brand">
+        <span class="brand-sc">SC</span>
+        <span class="brand-text"><b>Sweet Crumbs</b><small>Online Bakery Shop</small></span>
+      </div>
+      <button class="icon-btn bag-btn" id="btn-bag" aria-label="Open bag">
+        <svg viewBox="0 0 24 24"><path d="M5 7h14l-1 13H6L5 7zM9 7V6a3 3 0 0 1 6 0v1"/></svg>
+        <span class="badge" id="bag-count" hidden>0</span>
+      </button>
+    </header>
+
+    <div class="scroll" id="home-scroll">
+      <section class="hero">
+        <p class="promo">Up to 15% off</p>
+        <h2>Fresh from the oven</h2>
+        <div class="hero-img" id="hero-track">
+          <img src="/images/hero-berry.jpg" alt="Fresh from the oven" data-slide="0">
+          <img src="/images/strawberry-cake.jpg" alt="Strawberry Cake" data-slide="1">
+          <img src="/images/ube-roll.jpg" alt="Ube Cream Roll" data-slide="2">
+        </div>
+        <div class="dots" id="hero-dots"><i class="on"></i><i></i><i></i></div>
+        <button class="btn btn-primary" data-buy>Buy Now</button>
+        <a class="link" href="#best" id="hero-more">View more</a>
+      </section>
+
+      <section class="block" id="best">
+        <h3>Best Selling Products</h3>
+        <p class="sub">Discover Everything...</p>
+        <nav class="tabs" id="tabs">
+          <button class="on" data-cat="Cakes">Cakes</button>
+          <button data-cat="Bread">Bread</button>
+          <button data-cat="Pastries">Pastries</button>
+          <button data-cat="Cookies">Cookies</button>
+        </nav>
+        <div id="product-list"></div>
+      </section>
+
+      <section class="block featured" id="featured">
+        <h3>Featured Products</h3>
+        <div id="featured-box"></div>
+        <button class="btn btn-primary" data-buy>Buy Now</button>
+        <a class="link" href="#best" id="feat-more">View more</a>
+        <div class="img-card plain"><img src="/images/croissant-box.jpg" alt="Croissant Box"></div>
+      </section>
+
+      <section class="block values">
+        <div class="tri">
+          <div><span class="dot"></span><b>Fresh Daily</b><small>Baked each morning</small></div>
+          <div><span class="dot orange"></span><b>Made to Order</b><small>Cakes your way</small></div>
+          <div><span class="dot purple"></span><b>Gift Boxes</b><small>Treats to share</small></div>
+        </div>
+      </section>
+
+      <section class="block perks">
+        <div class="perk"><span class="dot"></span><div><b>Free Shipping</b><small>Within Metro Manila</small></div></div>
+        <div class="perk"><span class="dot"></span><div><b>Online Payment</b><small>Secured Method</small></div></div>
+        <div class="perk center"><span class="dot"></span><div><b>Helpdesk Support</b><small>Unli Helpdesk</small></div></div>
+      </section>
+
+      <footer class="footer">
+        <div class="cols">
+          <div><h4>Company Info</h4><a>Shop</a><a>About us</a><a>Contact us</a><a>Privacy Policy</a><a>Terms and Conditions</a></div>
+          <div><h4>Categories</h4><a data-goto-cat="Cakes">Cakes</a><a data-goto-cat="Bread">Bread</a><a data-goto-cat="Pastries">Pastries</a><a data-goto-cat="Cookies">Cookies</a></div>
+          <div><h4>Purchase Info</h4><a>FAQ</a><a>Return Policy</a><a id="foot-track">Track your order</a><a>Payment Method</a><a>Shipping &amp; Delivery</a></div>
+        </div>
+        <div class="news">
+          <div>
+            <h4>Newsletter</h4>
+            <b>Be first to know</b>
+            <a>Upcoming trend</a>
+            <a>New Arrivals and more...</a>
+          </div>
+          <form id="news-form" novalidate>
+            <input type="email" id="news-email" placeholder="Your E-mail" autocomplete="email">
+            <button class="btn btn-primary" type="submit">More Discounts</button>
+            <small id="news-msg" role="status"></small>
+          </form>
+        </div>
+        <div class="pay">
+          <h4>Payment Method</h4>
+          <p><span>Visa</span><span>Mastercard</span><span>Paypal</span><span>Gcash</span><span>COD</span></p>
+        </div>
+        <div class="rights">All rights reserved sweetcrumbs.com.ph</div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- 3 | Checkout / Pay Order -->
+  <section class="screen" id="screen-checkout" aria-label="Check out">
+    <div class="scroll checkout">
+      <button class="back" id="btn-back">‹ Check Out</button>
+
+      <div class="card">
+        <h4>Order Summary</h4>
+        <div id="summary"></div>
+      </div>
+
+      <div class="card">
+        <h4>Delivery Address</h4>
+        <input id="f-name" placeholder="Full name" autocomplete="name">
+        <small class="err" id="e-name"></small>
+        <input id="f-address" placeholder="Street, Barangay, City" autocomplete="street-address">
+        <small class="err" id="e-address"></small>
+        <p class="free">Free delivery within Metro Manila</p>
+      </div>
+
+      <div class="card">
+        <h4>Payment Method</h4>
+        <div class="chips" id="pay-chips">
+          <button data-pay="Visa">Visa</button><button data-pay="Mastercard">Mastercard</button><button data-pay="Paypal">Paypal</button>
+          <button data-pay="Gcash" class="on">Gcash</button><button data-pay="COD">COD</button>
+        </div>
+        <small class="err" id="e-pay"></small>
+      </div>
+
+      <div class="total"><span>Total Price</span><b id="total">₱0</b></div>
+      <button class="btn btn-primary wide" id="btn-place">Place Order</button>
+      <a class="link center" id="btn-continue">Continue shopping</a>
+
+      <div class="card contact">
+        <div class="contact-head"><b>Contact Us</b><small>Need help?</small></div>
+        <a class="row" data-help>Helpdesk <i>›</i></a>
+        <a class="row" data-help>About us <i>›</i></a>
+        <a class="row" data-help>Privacy Policy <i>›</i></a>
+        <a class="row" data-help>Terms &amp; Conditions <i>›</i></a>
+        <a class="row" id="row-track">Track your order <i>›</i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 | My Orders (user) -->
+  <section class="screen" id="screen-orders" aria-label="My orders">
+    <div class="scroll checkout">
+      <button class="back" data-go="home">‹ My Orders</button>
+      <div id="my-orders"></div>
+    </div>
+  </section>
+
+  <!-- 5 | Admin dashboard -->
+  <section class="screen" id="screen-admin" aria-label="Admin dashboard">
+    <div class="scroll checkout">
+      <button class="back" data-go="home">‹ Admin Dashboard</button>
+      <div class="stats" id="admin-stats"></div>
+      <h4 class="h-sec">All orders</h4>
+      <div id="admin-orders"></div>
+    </div>
+  </section>
+
+  <!-- Overlays -->
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="brand"><span class="brand-sc">SC</span><span class="brand-text"><b>Sweet Crumbs</b><small>Online Bakery Shop</small></span></div>
+      <a data-nav="best">Best Selling Products</a>
+      <a data-nav="featured">Featured Products</a>
+      <a data-nav="bag">My Bag / Check Out</a>
+      <a data-nav="track">Track your order</a>
+      <a data-nav="orders" id="nav-orders" hidden>My Orders</a>
+      <a data-nav="admin" id="nav-admin" hidden>Admin Dashboard</a>
+      <div class="drawer-user">
+        <div id="drawer-who">Guest</div>
+        <button class="btn btn-primary wide" id="btn-auth">Log in</button>
+      </div>
+    </div>
+    <div class="drawer-dim" id="drawer-dim"></div>
+  </aside>
+
+  <div class="modal" id="modal" aria-hidden="true"><div class="modal-card" id="modal-card"></div></div>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
